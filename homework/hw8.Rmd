@@ -1,0 +1,69 @@
+---
+title: "M/STAT 501 Fall 2026: Homework 8"
+subtitle: Due Wednesday, Dec 9 by 11:59pm in Gradescope
+output: pdf_document
+urlcolor: blue
+---
+
+<!-- Material covered: multivariate distributions -->
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+**Directions**: For this homework, there are three different types of problems: 1) _Graded for Accuracy Problems_, 2) _Graded for Completion Problems_, and 3) _Extra Practice Problems_. Please turn in your work for the _Graded for Accuracy Problems_ and the _Graded for Completion Problems_, as well as any _Sources Used_ by the due date via Gradescope. Show work and/or provide justification for credit---neatness counts! _The Extra Practice Problems_ do not need to be turned in, and the solutions will be posted for you to check and compare your work.
+
+You are encouraged to use R Markdown for your homework, but it is not required. However, **you must use R Markdown for any problems that require the use of R; include both your R code and the R output on the rendered pdf**.
+
+## Graded for Accuracy Problems (turn in)
+
+1. Suppose that $\mathbf{y} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})$, where
+$$
+\boldsymbol{\mu} = \begin{pmatrix} 10 \cr 10 \cr 10\end{pmatrix}~~~~\text{and}~~~\boldsymbol{\Sigma} = \begin{pmatrix} 6 & 2 & 1 \cr 2 & 6 & 1 \cr 1 & 1 & 7\end{pmatrix},
+$$
+and let
+$$
+\mathbf{K} = \begin{pmatrix} 1 & -1 & 0 \cr 2 & -1 & -1 \end{pmatrix}~~\text{and}~~ \mathbf{w} = \begin{pmatrix} 1  \cr -1 \end{pmatrix}.
+$$
+    a. What is the distribution of $\mathbf{Ky}$? Note: To perform matrix multiplication in R, use the operator `%*%`.
+    b. Calculate $Cov(y_1, \mathbf{w}'\mathbf{y}_2)$, where $y_1$ is the first element of $\mathbf{y}$ and $\mathbf{y}_2$ is the $2 \times 1$ vector of the second and third elements of $\mathbf{y}$. That is, $\mathbf{y} = \begin{pmatrix} y_1 \cr \mathbf{y}_2\end{pmatrix}$.
+    
+2. Let $\mathbf{x}= (X_1, X_2)'$ be bivariate normal with $\boldsymbol{\mu}_{X} = \begin{pmatrix} 1 \cr 2\end{pmatrix}$ and $\boldsymbol{\Sigma}_X = \begin{pmatrix} 2 & 1 \\1 &2 \end{pmatrix}$, and let  
+\begin{align*}
+\mathbf{y} | \mathbf{x} \sim N_2\left(\boldsymbol{\mu}_{\mathbf{y} | \mathbf{x}} = \begin{pmatrix} x_1 \\ x_1 + x_2\end{pmatrix}, \boldsymbol{\Sigma}_{\mathbf{y} | \mathbf{x}} = \begin{pmatrix} 1 & 0 \\0 &1 \end{pmatrix}\right)
+\end{align*}
+    a. Denoting $\boldmath{y} = (Y_1, Y_2)'$, what is the distribution of $Y_2 | Y_1 = y_1$? (Note that this is a univariate distribution.)
+    b. What is the distribution of $\mathbf{w} = \mathbf{x} - \mathbf{y}$? (Note that this is a bivariate distribution.)  
+
+## Graded for Completion Problems (turn in)
+
+
+
+1. Let $\mathbf{y}_i \sim Multinoulli(\mathbf{p})$, $i = 1, \cdots, n$, where $\sum_{j = 1}^K p_j = 1$.  The Multinoulli pmf is given as:
+    \[
+    f(\mathbf{y}) = \begin{cases}\begin{array}{ll}
+     \prod_{j = 1}^K p_j^{y_j} & \mathbf{y} \in \left\{\mathbf{v} \in \{0,1\}^K : \sum_{i = 1}^K v_i = 1\right\}\\
+    0 & \text{else}
+    \end{array}\end{cases}
+    \]
+and let $\mathbf{x} = \mathbf{y}_1 + \cdots + \mathbf{y}_n$.
+    a. Show that $\mathbf{x} \sim Multinomial(n, \mathbf{p})$.
+    b. Find the joint moment generating function of $\mathbf{x}$.  
+
+## Sources Used (turn in)
+
+At the end of your assignment, list and cite **all** sources used when working on this assignment, including individuals with whom you discussed the problems, old homework assignments you may have found, discussion boards, websites, etc.
+If you did not use any sources besides our textbook or the course notes, please note this.
+
+## Extra Practice Problems (do not turn in, solutions posted in Canvas)
+
+
+1. Consider the vector form of a multivariate normal pdf with mean $\boldsymbol{\mu}$ and variance-covariance matrix $\boldsymbol{\Sigma}$:
+$$
+f(\boldmath{y}) = \frac{\exp\left\{-\frac{1}{2}(\boldmath{y} - \boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\boldmath{y} - \boldsymbol{\mu})\right\}}{|\boldsymbol{\Sigma}|^{\frac{1}{2}}(2\pi)^{\frac{n}{2}}}.
+$$
+Show that, for $n = 2$, this pdf reduces to the form given in Definition 4.5.10 on p.\ 175 of our textbook.
+
+2. Let $Y$ be a positive (univariate) random variable.  (Assume that the expectations below exist).  Show that:
+    a. $E[Y^\alpha] \leq (E[Y])^\alpha$ when $0 \leq \alpha \leq 1$
+    b. $\frac{E[Y^{\alpha-1}]}{E[Y^\alpha]} \leq E[1/Y]$ for $0 < \alpha < 1$
